@@ -1,0 +1,28 @@
+name: Portal sign-in, sync and PIN tests
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portal-tests:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install test dependencies
+        run: npm install --no-save playwright@1.56.1 @supabase/supabase-js@2.98.0
+
+      - name: Run sign-in, sync and device PIN tests
+        run: node .github/portal-auth-sync-test.mjs
+
+      - name: Run document template tests
+        run: node .github/documents-browser-test.mjs
