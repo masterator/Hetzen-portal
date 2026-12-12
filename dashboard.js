@@ -1,6 +1,7 @@
 const config=window.HETZEN_CONFIG||{};
 if(!window.supabase) throw new Error('Supabase client library failed to load.');
-const supabaseClient=window.supabase.createClient(config.SUPABASE_URL,config.SUPABASE_ANON_KEY);
+try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+const supabaseClient=window.supabase.createClient(config.SUPABASE_URL,config.SUPABASE_ANON_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true}});
 const defaultData={clients:[],leads:[],quotes:[],invoices:[],projects:[],tasks:[],documents:[]};
 let data=JSON.parse(localStorage.getItem('hetzen_business_os_v1')||'null')||defaultData;
 let currentUser=null;
